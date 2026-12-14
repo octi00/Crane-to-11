@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://w5sr7rlmm86r"]
+
+[ext_resource type="Texture2D" uid="uid://c3hwg4xwtdrdx" path="res://assetes/jam.png" id="1_2a7t6"]
+[ext_resource type="Script" uid="uid://dwc30r5nmdvdr" path="res://script/building.gd" id="1_8eyry"]
+[ext_resource type="AudioStream" uid="uid://bkuucqmk1xdgq" path="res://assetes/landing.mp3" id="3_gl3d0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ygfal"]
+size = Vector2(10, 3)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wka4e"]
+size = Vector2(8, 0.75)
+
+[node name="building" type="RigidBody2D" unique_id=361639736]
+script = ExtResource("1_8eyry")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=996331299]
+texture = ExtResource("1_2a7t6")
+region_enabled = true
+region_rect = Rect2(11, 2, 10, 4)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=474000198]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_ygfal")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1847452128]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=506213206]
+position = Vector2(0, 2.4920378)
+shape = SubResource("RectangleShape2D_wka4e")
+
+[node name="landing" type="AudioStreamPlayer2D" parent="." unique_id=524405776]
+stream = ExtResource("3_gl3d0")
+volume_db = 3.852
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

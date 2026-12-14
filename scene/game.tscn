@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://ccjdoktyaq1ms"]
+
+[ext_resource type="PackedScene" uid="uid://1nfxcrgcn61h" path="res://scene/stage.tscn" id="1_33cqm"]
+[ext_resource type="Script" uid="uid://drrssy22bvdb7" path="res://script/game.gd" id="1_xwcet"]
+[ext_resource type="Texture2D" uid="uid://v62qt4v8c4n1" path="res://assetes/background.png" id="2_ll5lq"]
+[ext_resource type="PackedScene" uid="uid://dt4iaagi06oyh" path="res://scene/hook.tscn" id="2_xwcet"]
+[ext_resource type="PackedScene" uid="uid://fef0bljfye7h" path="res://scene/spawner.tscn" id="4_xlg7c"]
+[ext_resource type="PackedScene" uid="uid://bfsov7uvcryym" path="res://scene/death.tscn" id="4_xwcet"]
+[ext_resource type="PackedScene" uid="uid://w5sr7rlmm86r" path="res://scene/building.tscn" id="5_qpk70"]
+[ext_resource type="FontFile" uid="uid://cnwodv35epr6i" path="res://assetes/PixelOperator8.ttf" id="7_qpk70"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ygfal"]
+size = Vector2(50, 6)
+
+[node name="game" type="Node2D" unique_id=975077395]
+script = ExtResource("1_xwcet")
+
+[node name="blocks" type="Node" parent="." unique_id=1602226912]
+
+[node name="blocks2" type="Node" parent="." unique_id=1173981806]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2055295511]
+texture = ExtResource("2_ll5lq")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1182164176]
+
+[node name="stage" parent="." unique_id=753867159 instance=ExtResource("1_33cqm")]
+position = Vector2(0, 22)
+
+[node name="death" parent="." unique_id=950606861 instance=ExtResource("4_xwcet")]
+position = Vector2(0, 26)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="death" unique_id=645978948]
+shape = SubResource("RectangleShape2D_ygfal")
+
+[node name="hook" parent="." unique_id=1256665256 instance=ExtResource("2_xwcet")]
+position = Vector2(0, -19.5)
+
+[node name="spawner2" parent="hook" unique_id=550858167 instance=ExtResource("4_xlg7c")]
+position = Vector2(0, 7.5)
+
+[node name="building2" parent="hook" unique_id=361639736 instance=ExtResource("5_qpk70")]
+position = Vector2(0, 7.5)
+
+[node name="Label" type="Label" parent="." unique_id=475277891]
+offset_left = -3.0
+offset_top = -3.0
+offset_right = 2.0
+offset_bottom = 4.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -0.5)
+theme_override_fonts/font = ExtResource("7_qpk70")
+theme_override_font_sizes/font_size = 6
+text = "0"

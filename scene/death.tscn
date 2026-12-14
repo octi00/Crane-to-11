@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bfsov7uvcryym"]
+
+[ext_resource type="Script" uid="uid://yhrvmxesantp" path="res://script/death.gd" id="1_5chl5"]
+
+[node name="death" type="Area2D" unique_id=950606861]
+script = ExtResource("1_5chl5")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

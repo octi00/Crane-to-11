@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://1nfxcrgcn61h"]
+
+[ext_resource type="Texture2D" uid="uid://c3hwg4xwtdrdx" path="res://assetes/jam.png" id="1_3a1jv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ygfal"]
+size = Vector2(12, 2)
+
+[node name="stage" type="StaticBody2D" unique_id=753867159]
+position = Vector2(0, 3)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=608338992]
+texture = ExtResource("1_3a1jv")
+region_enabled = true
+region_rect = Rect2(10, 10, 12, 4)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=543517996]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_ygfal")

@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dt4iaagi06oyh"]
+
+[ext_resource type="Script" uid="uid://cd176xptdmve2" path="res://script/hook.gd" id="1_dd6ts"]
+[ext_resource type="Texture2D" uid="uid://c3hwg4xwtdrdx" path="res://assetes/jam.png" id="1_r7b43"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ygfal"]
+size = Vector2(7, 9)
+
+[node name="hook" type="AnimatableBody2D" unique_id=1268410634]
+sync_to_physics = false
+script = ExtResource("1_dd6ts")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1565328921]
+texture = ExtResource("1_r7b43")
+region_enabled = true
+region_rect = Rect2(0, 0, 7, 9)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=594873363]
+shape = SubResource("RectangleShape2D_ygfal")
